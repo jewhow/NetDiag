@@ -1,4 +1,5 @@
 from .ping import ping_host
+from .dns import dns_lookup
 
 def main():
     while True:
@@ -18,7 +19,6 @@ def main():
         choice = input("Select option: ")
 
         if choice == "1":
-            print("Ping Test selected")
             host = input("Enter hostname: ")
 
             success, result = ping_host(host)
@@ -31,7 +31,20 @@ def main():
             print(result)
 
         elif choice == "2":
-            print("DNS Lookup selected")
+            host = input("Enter hostname: ")
+
+            try:
+
+                addresses = dns_lookup(host)
+
+                print("\nDNS Lookup Results:")
+
+                for ip in addresses:
+                    print(f"[+] {ip}")
+
+            except ValueError as error:
+
+                print(f"[-] Error: {error}")
 
         elif choice == "3":
             print("Traceroute selected")
