@@ -1,3 +1,5 @@
+from .ping import ping_host
+
 def main():
     while True:
 
@@ -17,6 +19,16 @@ def main():
 
         if choice == "1":
             print("Ping Test selected")
+            host = input("Enter hostname: ")
+
+            success, result = ping_host(host)
+
+            if success:
+                    print("[+] Host is reachable")
+            else:
+                    print("[-] Ping failed")
+                    
+            print(result)
 
         elif choice == "2":
             print("DNS Lookup selected")
