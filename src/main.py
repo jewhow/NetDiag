@@ -1,5 +1,7 @@
 from .ping import ping_host
 from .dns import dns_lookup
+from .traceroute import trace_route
+from .port_check import check_tcp_port
 
 def main():
     while True:
@@ -47,10 +49,28 @@ def main():
                 print(f"[-] Error: {error}")
 
         elif choice == "3":
-            print("Traceroute selected")
+            host = input("Enter hostname: ")
+
+            try:
+                result = trace_route(host)
+                print("\n--- TRACEROUTE RESULT ---")
+                print(result)
+
+            except Exception as error:
+                print(f"Traceroute error: {error}")
 
         elif choice == "4":
-            print("Port Checker selected")
+            host = input("Enter hostname: ")
+
+            try:
+                port = int(input("Enter port: "))
+
+                is_open = check_tcp_port(host, port)
+
+                print("PORT OPEN" if is_open else "PORT CLOSED")
+
+            except ValueError as error:
+                print(f"Invalid input: {error}")
 
         elif choice == "5":
             print("Network Information selected")
