@@ -2,6 +2,7 @@ from .ping import ping_host
 from .dns import dns_lookup
 from .traceroute import trace_route
 from .port_check import check_tcp_port
+from .network_info import get_network_info
 
 def main():
     while True:
@@ -73,7 +74,15 @@ def main():
                 print(f"Invalid input: {error}")
 
         elif choice == "5":
-            print("Network Information selected")
+            try:
+                info = get_network_info()
+
+                print("\n--- NETWORK INFORMATION ---")
+                print(f"Hostname: {info['hostname']}")
+                print(f"IP Addresses: {', '.join(info['ip_addresses'])}")
+
+            except Exception as error:
+                print(f"Network information error: {error}")
 
         elif choice == "6":
             print("Exiting NetDiag...")
